@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Starlight Mission Control | Dashboard</title>
+    
+    <!-- SEO Best Practices applied -->
+    <meta name="description" content="Dashboard de controle e monitoramento da missão espacial experimental Starlight.">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Orbitron:wght@400;500;700;900&display=swap" rel="stylesheet">
+    
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Background Elements -->
+    <div class="bg-stars" aria-hidden="true"></div>
+    <div class="bg-glow" aria-hidden="true"></div>
+
+    <div class="app-container">
+        <!-- Header -->
+        <header class="dashboard-header glass-panel" role="banner">
+            <div class="header-left">
+                <div class="mission-logo" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                </div>
+                <div>
+                    <h1>STARLIGHT OPERATION</h1>
+                    <p class="subtitle">SISTEMA INTELIGENTE DE MONITORAMENTO</p>
+                </div>
+            </div>
+            
+            <div class="header-center">
+                <div class="health-index-container" aria-label="Índice de Saúde Global da Missão">
+                    <span class="health-label">SAÚDE GLOBAL</span>
+                    <span class="health-value" id="global-health">100%</span>
+                </div>
+            </div>
+
+            <div class="header-right">
+                <div class="status-indicator" aria-live="polite">
+                    <span class="pulse-dot" id="global-status-dot" aria-hidden="true"></span>
+                    <span id="global-status-text">MISSION NOMINAL</span>
+                </div>
+                <div class="clock" id="mission-clock" aria-label="Tempo de Missão">T+ 00:00:00</div>
+            </div>
+        </header>
+
+        <!-- Main Grid -->
+        <main class="dashboard-grid" role="main">
+            
+            <!-- Energia Panel -->
+            <section class="panel glass-panel" id="panel-energy" aria-labelledby="title-energy">
+                <div class="panel-header">
+                    <h2 id="title-energy">SISTEMAS DE ENERGIA</h2>
+                    <span class="icon" aria-hidden="true">⚡</span>
+                </div>
+                <div class="panel-content">
+                    <div class="metric-group">
+                        <div class="metric-label" id="label-battery">BATERIA PRINCIPAL</div>
+                        <div class="progress-bar-container" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100" id="battery-progress-role">
+                            <div class="progress-bar" id="battery-bar" style="width: 100%;"></div>
+                        </div>
+                        <div class="metric-value" id="battery-value" aria-labelledby="label-battery">100%</div>
+                    </div>
+                    <div class="metric-grid">
+                        <div class="metric-box">
+                            <span class="label" id="label-solar">GERAÇÃO SOLAR</span>
+                            <span class="value" id="solar-value" aria-labelledby="label-solar">45.2 kW</span>
+                        </div>
+                        <div class="metric-box">
+                            <span class="label" id="label-consumption">CONSUMO ATUAL</span>
+                            <span class="value" id="consumption-value" aria-labelledby="label-consumption">38.5 kW</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Ambiente Panel -->
+            <section class="panel glass-panel" id="panel-environment" aria-labelledby="title-env">
+                <div class="panel-header">
+                    <h2 id="title-env">CONTROLE AMBIENTAL</h2>
+                    <span class="icon" aria-hidden="true">🌡️</span>
+                </div>
+                <div class="panel-content">
+                    <div class="metric-grid">
+                        <div class="metric-box gauge-box">
+                            <svg viewBox="0 0 36 36" class="circular-chart blue" aria-hidden="true">
+                                <path class="circle-bg" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"/>
+                                <path class="circle" id="temp-int-gauge" stroke-dasharray="60, 100" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"/>
+                                <text x="18" y="20.35" class="percentage" id="temp-int-value">22°C</text>
+                            </svg>
+                            <span class="label">TEMP. INTERNA</span>
+                        </div>
+                        <div class="metric-box gauge-box">
+                            <svg viewBox="0 0 36 36" class="circular-chart cyan" aria-hidden="true">
+                                <path class="circle-bg" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"/>
+                                <path class="circle" id="o2-gauge" stroke-dasharray="98, 100" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"/>
+                                <text x="18" y="20.35" class="percentage" id="o2-value">98%</text>
+                            </svg>
+                            <span class="label">NÍVEL DE O2</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Comunicação Panel -->
+            <section class="panel glass-panel" id="panel-comms" aria-labelledby="title-comms">
+                <div class="panel-header">
+                    <h2 id="title-comms">COMUNICAÇÃO TERRA</h2>
+                    <span class="icon" aria-hidden="true">📡</span>
+                </div>
+                <div class="panel-content">
+                    <div class="metric-group">
+                        <div class="metric-label" id="label-signal">FORÇA DO SINAL</div>
+                        <div class="signal-bars" aria-hidden="true">
+                            <div class="bar active" id="sig-1"></div>
+                            <div class="bar active" id="sig-2"></div>
+                            <div class="bar active" id="sig-3"></div>
+                            <div class="bar active" id="sig-4"></div>
+                            <div class="bar active" id="sig-5"></div>
+                        </div>
+                        <div class="metric-value" id="signal-value" aria-labelledby="label-signal">Excelente</div>
+                    </div>
+                    <div class="metric-box full-width">
+                        <span class="label" id="label-latency">LATÊNCIA DA REDE</span>
+                        <span class="value" id="latency-value" aria-labelledby="label-latency">120 ms</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Módulos Status -->
+            <section class="panel glass-panel" id="panel-modules" aria-labelledby="title-modules">
+                <div class="panel-header">
+                    <h2 id="title-modules">STATUS DOS MÓDULOS</h2>
+                    <span class="icon" aria-hidden="true">🛰️</span>
+                </div>
+                <div class="panel-content module-list" role="list">
+                    <div class="module-item" id="mod-command" role="listitem">
+                        <span class="mod-name">Módulo de Comando</span>
+                        <span class="badge status-ok">ONLINE</span>
+                    </div>
+                    <div class="module-item" id="mod-life" role="listitem">
+                        <span class="mod-name">Suporte à Vida</span>
+                        <span class="badge status-ok">ONLINE</span>
+                    </div>
+                    <div class="module-item" id="mod-engineering" role="listitem">
+                        <span class="mod-name">Engenharia</span>
+                        <span class="badge status-ok">ONLINE</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Event Log / AI Decisions -->
+            <section class="panel glass-panel log-panel" id="panel-log" aria-labelledby="title-log">
+                <div class="panel-header">
+                    <h2 id="title-log">LOG DE EVENTOS & DECISÕES DA IA</h2>
+                    <button class="btn-export" id="btn-export" aria-label="Exportar relatório de logs" title="Exportar Relatório">📥 Exportar</button>
+                </div>
+                <div class="panel-content">
+                    <ul class="event-list" id="event-log" aria-live="polite" aria-atomic="false">
+                        <li class="event-item info">
+                            <span class="time">[00:00:00]</span>
+                            <span class="msg">Sistema de monitoramento inteligente iniciado. Todos os sistemas nominais.</span>
+                        </li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- Simulation and Repair Controls -->
+            <section class="panel glass-panel control-panel" aria-labelledby="title-controls">
+                <div class="panel-header">
+                    <h2 id="title-controls">PAINEL DE CONTROLE ENGENHARIA</h2>
+                    <span class="icon" aria-hidden="true">⚙️</span>
+                </div>
+                <div class="panel-content">
+                    <div class="control-section">
+                        <span class="control-label">SIMULAR FALHAS</span>
+                        <div class="button-grid-2col">
+                            <button class="sim-btn btn-warning" id="btn-sim-temp" aria-label="Simular falha de superaquecimento">🔥 Superaquecimento</button>
+                            <button class="sim-btn btn-danger" id="btn-sim-energy" aria-label="Simular queda de energia solar">⚡ Queda de Energia</button>
+                            <button class="sim-btn btn-danger" id="btn-sim-comms" aria-label="Simular perda total de sinal com a terra">📡 Perda de Sinal</button>
+                        </div>
+                    </div>
+                    
+                    <div class="control-section mt-10">
+                        <span class="control-label">AÇÕES DE REPARO MANUAL</span>
+                        <div class="button-grid-2col">
+                            <button class="sim-btn btn-success" id="btn-fix-temp" aria-label="Consertar sistema de resfriamento" disabled>❄️ Reparar Resfriamento</button>
+                            <button class="sim-btn btn-success" id="btn-fix-energy" aria-label="Reparar painéis solares" disabled>🛠️ Reparar Painéis</button>
+                            <button class="sim-btn btn-success" id="btn-fix-comms" aria-label="Restabelecer conexão" disabled>🛰️ Restabelecer Conexão</button>
+                        </div>
+                    </div>
+
+                    <div class="control-section mt-10">
+                        <span class="control-label">SISTEMAS AUTÔNOMOS</span>
+                        <button class="sim-btn btn-purple full-w" id="btn-ai-repair" aria-label="Iniciar IA de Auto-Reparo">🤖 Iniciar IA de Auto-Reparo</button>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- Scripts -->
+    <script src="app.js"></script>
+</body>
+</html>
